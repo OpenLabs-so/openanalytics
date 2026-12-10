@@ -474,6 +474,19 @@ holds ClickHouse only: it prints the instant the stack stopped, and
 `./rollback.sh` stops before starting so you can restore the Neon branch to that
 instant first.
 
+### Using Floo
+
+[Floo](https://getfloo.com) managed Postgres works the same way, for
+operators who already run apps there: the database is attached to a Floo
+app, its prod `DATABASE_URL` is a direct TLS connection string (no
+transaction-mode pooler, so the migration lock holds), and it goes in the
+same four places as Neon's. Add `docker-compose.floo.yml` to the files
+compose reads, through `.env`, in place of the Neon overlay. The full
+walkthrough is **[infra/selfhost/FLOO.md](infra/selfhost/FLOO.md)**. The
+backup and upgrade notes above apply unchanged: `./upgrade.sh`'s snapshot
+holds ClickHouse only, and `./rollback.sh` stops before starting so you can
+restore Postgres to the printed instant first.
+
 ### The Valkey URLs are IP addresses on purpose
 
 The connection factory refuses a plaintext `redis://` URL whose host it cannot
