@@ -19,6 +19,8 @@ docker compose up -d
 | `snapshot.sh`             | The cold backup and restore both of those are built on                    |
 | `NEON.md`                 | Postgres on Neon instead of in this stack — step by step                  |
 | `docker-compose.neon.yml` | The overlay that takes `postgres` out of the stack, for `NEON.md`         |
+| `FLOO.md`                 | Postgres on Floo instead of in this stack - step by step                  |
+| `docker-compose.floo.yml` | The overlay that takes `postgres` out of the stack, for `FLOO.md`         |
 | `.env.example`            | The values compose interpolates — hostnames and the network. No secrets.  |
 | `env/*.env.example`       | One template per service. There is no shared environment; see below.      |
 | `Caddyfile`               | TLS front for the four public names. **Read its header before editing.**  |
